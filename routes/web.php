@@ -12,12 +12,6 @@ Route::inertia('/', 'Welcome', [
     'canRegister' => Features::enabled(Features::registration()),
 ])->name('home');
 
-Route::get('/calendar/events', [CalendarController::class, 'index']);
-Route::put('/calendar/events/{id}', [CalendarController::class, 'update']);
-Route::post('/calendar/events', [CalendarController::class, 'store']);
-Route::delete('/calendar/events/{id}', [CalendarController::class, 'destroy']);
-Route::get('/calendar/sheets', [CalendarController::class, 'listSheets']);
-
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/post', [SheetController::class, 'store']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -25,6 +19,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/calendar', [CalendarController::class, 'index']);
     Route::get('/calendar/events', [CalendarController::class, 'events']);
     Route::get('/calendar/instruments', [CalendarController::class, 'listInstruments']);
+    Route::get('/calendar/sheets', [CalendarController::class, 'listSheets']);
     Route::post('/calendar/events', [CalendarController::class, 'store']);
     Route::delete('/calendar/events/{id}', [CalendarController::class, 'destroy']);
     Route::put('/calendar/events/{id}', [CalendarController::class, 'update']);
