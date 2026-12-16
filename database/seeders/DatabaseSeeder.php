@@ -64,21 +64,23 @@ class DatabaseSeeder extends Seeder
             ['id' => 1, 'link' => 'https://example.com'],
         ]);
 
-        Training::create([
+        Training::firstOrCreate([
             'name' => 'test1',
+            'user_id' => $user->id,
+        ], [
             'date_training' => '2026-03-15 14:00:00',
             'duration' => 60,
             'training_media_id' => null,
-            'user_id' => $user->id,
             'sheet_id' => null,
         ]);
 
-        Training::create([
+        Training::firstOrCreate([
             'name' => 'Didjeridoo',
+            'user_id' => $user->id,
+        ], [
             'date_training' => '2026-03-16 16:00:00',
             'duration' => 60,
             'training_media_id' => null,
-            'user_id' => $user->id,
             'sheet_id' => null,
         ]);
     }
