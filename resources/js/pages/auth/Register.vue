@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -9,15 +10,13 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import AuthBase from '@/layouts/AuthLayout.vue';
 import { login } from '@/routes';
-import { ref } from 'vue';
 import { store } from '@/routes/register';
 
 const roles = [
-  { id: 1, name: 'Élève' },
-  { id: 2, name: 'Prof' },
+    { id: 1, name: 'Élève' },
+    { id: 2, name: 'Prof' },
 ];
 const selectedRole = ref(0);
-
 </script>
 
 <template>
@@ -108,7 +107,11 @@ const selectedRole = ref(0);
                 <div class="grid gap-2">
                     <Label>Rôle</Label>
                     <div class="flex gap-4">
-                        <label v-for="role in roles" :key="role.id" class="flex items-center gap-2">
+                        <label
+                            v-for="role in roles"
+                            :key="role.id"
+                            class="flex items-center gap-2"
+                        >
                             <input
                                 type="radio"
                                 :value="role.id"
@@ -136,10 +139,7 @@ const selectedRole = ref(0);
 
             <div class="text-center text-sm">
                 Déjà un compte ?
-                <TextLink
-                    :href="login()"
-                    class="btn-log"
-                    :tabindex="6"
+                <TextLink :href="login()" class="btn-log" :tabindex="6"
                     >Se connecter</TextLink
                 >
             </div>

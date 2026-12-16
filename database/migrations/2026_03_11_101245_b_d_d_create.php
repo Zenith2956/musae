@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -17,7 +16,7 @@ return new class extends Migration
             $table->string('name', 50)->unique();
             $table->timestamps();
         });
-       
+
         Schema::create('generic_instruments', function (Blueprint $table) {
             $table->id();
             $table->string('name', 50)->unique();
@@ -61,7 +60,7 @@ return new class extends Migration
             $table->foreignId('instrument_id')->nullable()->constrained('generic_instruments');
             $table->string('link')->nullable();
             $table->timestamps();
-       });
+        });
         Schema::create('is_parts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('group_id')->constrained('groups');
@@ -84,7 +83,7 @@ return new class extends Migration
             $table->dropForeign(['role_id']);
             $table->dropColumn('nickname');
             $table->dropColumn('role_id');
-            });
+        });
 
         Schema::dropIfExists('shares');
         Schema::dropIfExists('is_parts');

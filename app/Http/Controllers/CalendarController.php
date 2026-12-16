@@ -2,22 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Training;
-use Illuminate\Http\Request;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\BaseController;
-use Inertia\Inertia;
-use Illuminate\Support\Facades\Auth;
 use App\Models\GenericInstrument;
 use App\Models\Sheet;
-use Illuminate\Support\Facades\Date;
+use App\Models\Training;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
 
 class CalendarController extends BaseController
 {
-
-
-
     public function __construct()
     {
         $this->middleware('auth');
@@ -26,8 +21,9 @@ class CalendarController extends BaseController
     public function index(Request $request)
     {
         $currentUserId = Auth::id();
+
         return Inertia::render('Calendar', [
-            'currentUserId' => $currentUserId
+            'currentUserId' => $currentUserId,
         ]);
     }
 
@@ -52,7 +48,7 @@ class CalendarController extends BaseController
             ->get();
 
         return response()->json(
-            $trainings->map(fn($t) => [
+            $trainings->map(fn ($t) => [
                 'id' => $t->id,
                 'title' => $t->name,
                 'instrument_id' => $t->instrument_id,
@@ -99,7 +95,6 @@ class CalendarController extends BaseController
         return response()->json($this->formatEvent($training), 201);
     }
 
-
     public function update(Request $request, $id)
     {
         Log::info('UPDATE EVENT', $request->all());
@@ -141,12 +136,14 @@ class CalendarController extends BaseController
     public function listInstruments()
     {
         $instruments = GenericInstrument::all(['id', 'name']);
+
         return response()->json($instruments);
     }
 
     public function listSheets()
     {
         $sheets = Sheet::select('id', 'name')->get();
+
         return response()->json($sheets);
     }
 

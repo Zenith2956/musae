@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\Training;
-use App\Models\User;
-use App\Models\Sheet;
 use App\Models\GenericInstrument;
+use App\Models\Sheet;
+use App\Models\Training;
 use App\Models\TrainingMedia;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TrainingFactory extends Factory

@@ -1,11 +1,12 @@
 <?php
-use Illuminate\Support\Facades\Route;
-use Laravel\Fortify\Features;
+
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HistoriqueController;
-use App\Http\Controllers\SheetController;
 use App\Http\Controllers\MessagerieController;
+use App\Http\Controllers\SheetController;
+use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Features;
 
 Route::inertia('/', 'Welcome', [
     'canRegister' => Features::enabled(Features::registration()),
@@ -45,4 +46,4 @@ Route::middleware(['auth'])->prefix('messagerie')->name('messagerie.')->group(fu
     Route::delete('/messages/{message}', [MessagerieController::class, 'destroyMessage'])->name('messages.destroy');
 });
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';

@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\historique;
-use App\Models\Training;
-use App\Models\Sheet;
 use App\Models\GenericInstrument;
-use Illuminate\Http\Request;
+use App\Models\historique;
+use App\Models\Sheet;
+use App\Models\Training;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
@@ -18,7 +17,7 @@ class HistoriqueController extends Controller
     public function index()
     {
 
-    $userId = Auth::id();
+        $userId = Auth::id();
 
         $trainings = Training::where('user_id', $userId)
             ->with('sheet')
@@ -31,7 +30,7 @@ class HistoriqueController extends Controller
         return Inertia::render('Historique', [
             'trainings' => $trainings,
             'instruments' => $instruments,
-            'sheets' => $sheets
+            'sheets' => $sheets,
         ]);
     }
 

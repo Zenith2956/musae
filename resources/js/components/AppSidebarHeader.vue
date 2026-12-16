@@ -15,11 +15,12 @@ withDefaults(
 
 <template>
     <header
-        class="navbar flex h-16 shrink-0 items-center justify-between gap-2 px-4 text-white shadow-sm md:hidden">
+        class="navbar flex h-16 shrink-0 items-center justify-between gap-2 px-4 text-white shadow-sm md:hidden"
+    >
         <div class="flex items-center gap-3">
             <SidebarTrigger class="-ml-1" />
         </div>
-        <img class="logo" src="../../assets/logo.png" alt="Logo"/>
+        <img class="logo" src="../../assets/logo.png" alt="Logo" />
         <template v-if="breadcrumbs && breadcrumbs.length > 0">
             <Breadcrumbs :breadcrumbs="breadcrumbs" />
         </template>

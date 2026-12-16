@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Role;
 use App\Models\GenericInstrument;
+use App\Models\Role;
 use App\Models\Training;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -17,16 +17,16 @@ class DatabaseSeeder extends Seeder
         Role::firstOrCreate(['name' => 'prof']);
 
         $instruments = [
-            'Guitare','Piano','Batterie','Violon','Saxophone','Flûte','Contrebasse',
-            'Clarinette','Trompette','Harpe','Accordéon','Harmonica','Tambourin',
-            'Orgue','Trombone','Cor d’harmonie','Bongo','Maracas','Ukulélé',
-            'Mandoline','Xylophone','Glockenspiel','Didgeridoo','Vibraphone','Balafon'
+            'Guitare', 'Piano', 'Batterie', 'Violon', 'Saxophone', 'Flûte', 'Contrebasse',
+            'Clarinette', 'Trompette', 'Harpe', 'Accordéon', 'Harmonica', 'Tambourin',
+            'Orgue', 'Trombone', 'Cor d’harmonie', 'Bongo', 'Maracas', 'Ukulélé',
+            'Mandoline', 'Xylophone', 'Glockenspiel', 'Didgeridoo', 'Vibraphone', 'Balafon',
         ];
 
         foreach ($instruments as $index => $name) {
             GenericInstrument::firstOrCreate([
                 'id' => $index + 1,
-                'name' => $name
+                'name' => $name,
             ]);
         }
 
@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
         );
 
         DB::table('training_medias')->insertOrIgnore([
-            ['id' => 1, 'link' => 'https://example.com']
+            ['id' => 1, 'link' => 'https://example.com'],
         ]);
 
         Training::create([
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
             'duration' => 60,
             'training_media_id' => null,
             'user_id' => $user->id,
-            'sheet_id' => null
+            'sheet_id' => null,
         ]);
 
         Training::create([
@@ -79,7 +79,7 @@ class DatabaseSeeder extends Seeder
             'duration' => 60,
             'training_media_id' => null,
             'user_id' => $user->id,
-            'sheet_id' => null
+            'sheet_id' => null,
         ]);
     }
 }

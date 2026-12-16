@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Sheet extends Model
 {
     protected $table = 'sheets';
+
     use HasFactory;
 
     protected $fillable = [
@@ -19,11 +20,12 @@ class Sheet extends Model
         'bpm',
         'gamme',
         'proficiency_level',
-        'style'
+        'style',
 
     ];
+
     public $timestamps = false;
-    
+
     public function instrument()
     {
         return $this->belongsTo(GenericInstrument::class);

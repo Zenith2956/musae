@@ -2,14 +2,14 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
 use App\Models\User;
+use Tests\TestCase;
 
 class RegressionTest extends TestCase
 {
     public function test_calendar_route_still_exists()
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = User::factory()->create();
         $this->actingAs($user);
 
@@ -19,7 +19,7 @@ class RegressionTest extends TestCase
 
     public function test_messagerie_route_still_exists()
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = User::factory()->create();
         $this->actingAs($user);
 

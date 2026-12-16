@@ -29,12 +29,14 @@ const pricing = [
     {
         name: 'VIRTUOSE',
         price: '4,99 € / mois',
-        description: 'Outils avancés, statistiques de progression et mode focus.',
+        description:
+            'Outils avancés, statistiques de progression et mode focus.',
     },
     {
         name: 'ACADEMY',
         price: '20 € / élève / an',
-        description: 'Solution B2B pour les écoles de musique et le suivi pédagogique.',
+        description:
+            'Solution B2B pour les écoles de musique et le suivi pédagogique.',
     },
 ];
 
@@ -65,49 +67,72 @@ const faqs = [
                 <p class="eyebrow">Présentation</p>
                 <h1>Musae — le tempo de votre progression</h1>
                 <p class="lead">
-                    Malgré la numérisation de l’éducation, la pratique musicale reste fragmentée. Un musicien doit jongler entre des supports physiques et des outils numériques non dédiés, ce qui génère une charge mentale nuisible à la progression.
+                    Malgré la numérisation de l’éducation, la pratique musicale
+                    reste fragmentée. Un musicien doit jongler entre des
+                    supports physiques et des outils numériques non dédiés, ce
+                    qui génère une charge mentale nuisible à la progression.
                 </p>
             </header>
 
             <article class="description-card">
                 <h2>Constat</h2>
                 <p>
-                    La pratique musicale reste encore trop dispersée. Les partitions, les enregistrements, les annotations et les suivis pédagogiques sont souvent disséminés dans plusieurs espaces, ce qui complique la progression et la concentration.
+                    La pratique musicale reste encore trop dispersée. Les
+                    partitions, les enregistrements, les annotations et les
+                    suivis pédagogiques sont souvent disséminés dans plusieurs
+                    espaces, ce qui complique la progression et la
+                    concentration.
                 </p>
             </article>
 
             <article class="description-card">
                 <h2>Problématique</h2>
                 <p>
-                    Comment transformer l’outil numérique, souvent perçu comme une source de distraction, en un environnement de travail structuré et immersif capable de soutenir efficacement le progrès du musicien ?
+                    Comment transformer l’outil numérique, souvent perçu comme
+                    une source de distraction, en un environnement de travail
+                    structuré et immersif capable de soutenir efficacement le
+                    progrès du musicien ?
                 </p>
             </article>
 
             <article class="description-card">
                 <h2>Propositions</h2>
                 <p>
-                    Musae a été pensé comme un sanctuaire numérique dédié au musicien. Il centralise l’écosystème musical autour de trois offres ciblées : SOLO, VIRTUOSE et ACADEMY.
+                    Musae a été pensé comme un sanctuaire numérique dédié au
+                    musicien. Il centralise l’écosystème musical autour de trois
+                    offres ciblées : SOLO, VIRTUOSE et ACADEMY.
                 </p>
             </article>
 
             <article class="description-card">
                 <h2>Supports</h2>
                 <p>
-                    L’application Musae est l’outil central pour la gestion des partitions, les annotations et le mode focus, tandis que le site vitrine permet de découvrir la marque, de souscrire aux offres et de fédérer une communauté de pratiquants.
+                    L’application Musae est l’outil central pour la gestion des
+                    partitions, les annotations et le mode focus, tandis que le
+                    site vitrine permet de découvrir la marque, de souscrire aux
+                    offres et de fédérer une communauté de pratiquants.
                 </p>
             </article>
 
             <article class="description-card">
                 <h2>Storytelling</h2>
                 <p>
-                    L’idée de Musae est née d’une observation commune au sein de notre équipe, composée de profils créatifs et techniques, mais surtout de musiciens. Nous avons voulu créer une solution à la fois élégante, utile et profondément alignée avec le quotidien du musicien.
+                    L’idée de Musae est née d’une observation commune au sein de
+                    notre équipe, composée de profils créatifs et techniques,
+                    mais surtout de musiciens. Nous avons voulu créer une
+                    solution à la fois élégante, utile et profondément alignée
+                    avec le quotidien du musicien.
                 </p>
             </article>
 
             <article class="description-card">
                 <h2>Nos missions</h2>
                 <div class="grid-card">
-                    <div v-for="item in missions" :key="item.title" class="mini-card">
+                    <div
+                        v-for="item in missions"
+                        :key="item.title"
+                        class="mini-card"
+                    >
                         <h3>{{ item.title }}</h3>
                         <p>{{ item.text }}</p>
                     </div>
@@ -124,7 +149,11 @@ const faqs = [
             <article class="description-card">
                 <h2>Tarifs</h2>
                 <div class="grid-card pricing-grid">
-                    <div v-for="plan in pricing" :key="plan.name" class="mini-card pricing-card">
+                    <div
+                        v-for="plan in pricing"
+                        :key="plan.name"
+                        class="mini-card pricing-card"
+                    >
                         <h3>{{ plan.name }}</h3>
                         <p class="price">{{ plan.price }}</p>
                         <p>{{ plan.description }}</p>
@@ -156,14 +185,14 @@ const faqs = [
 }
 .description-header h1 {
     font-size: 2.4rem;
-    color: #0091A7;
+    color: #0091a7;
     margin-bottom: 0.75rem;
 }
 .eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.18em;
     font-size: 0.85rem;
-    color: #FFC545;
+    color: #ffc545;
     font-weight: 700;
 }
 .lead {
@@ -178,7 +207,7 @@ const faqs = [
     box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
 }
 .description-card h2 {
-    color: #50320F;
+    color: #50320f;
     margin-bottom: 0.5rem;
 }
 .grid-card {
@@ -193,12 +222,12 @@ const faqs = [
     background: #fff;
 }
 .mini-card h3 {
-    color: #0091A7;
+    color: #0091a7;
     margin-bottom: 0.35rem;
 }
 .price {
     font-weight: 700;
-    color: #50320F;
+    color: #50320f;
 }
 .value-list,
 .faq-item {
@@ -210,7 +239,7 @@ const faqs = [
     color: #404040;
 }
 .faq-item h3 {
-    color: #0091A7;
+    color: #0091a7;
     margin-bottom: 0.1rem;
 }
 </style>

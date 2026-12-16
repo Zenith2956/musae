@@ -3,12 +3,10 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import '../css/app.css';
-import '../css/main.css'
-import { initializeTheme } from '@/composables/useAppearance';
+import '../css/main.css';
 import WaveUI from 'wave-ui';
+import { initializeTheme } from '@/composables/useAppearance';
 import 'wave-ui/dist/wave-ui.css';
-
-
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 

@@ -20,8 +20,7 @@ defineProps<{
                         :href="home()"
                         class="flex flex-col items-center gap-2 font-medium"
                     >
-                    <AppLogoIcon
-                    />
+                        <AppLogoIcon />
                         <span class="sr-only">{{ title }}</span>
                     </Link>
                     <div class="space-y-2 text-center">
@@ -38,7 +37,7 @@ defineProps<{
 </template>
 
 <style>
-h1{
+h1 {
     font-size: 2em;
 }
 </style>

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const props = defineProps<{
-    name: string
-    trainings: any[]
-    instrumentMap: Record<number, string>
-    sheetsMap: Record<number, string>
-}>()
+    name: string;
+    trainings: any[];
+    instrumentMap: Record<number, string>;
+    sheetsMap: Record<number, string>;
+}>();
 
 function formatDate(dateStr: string) {
     return new Date(dateStr).toLocaleDateString('fr-FR', {
@@ -12,17 +12,16 @@ function formatDate(dateStr: string) {
         month: '2-digit',
         year: '2-digit',
         hour: '2-digit',
-        minute: '2-digit'
-    })
+        minute: '2-digit',
+    });
 }
 
-const count = props.trainings.length
-const last = props.trainings[0]
+const count = props.trainings.length;
+const last = props.trainings[0];
 </script>
 
 <template>
     <div class="history-detail-card">
-
         <h2 class="history-detail-title">{{ name }}</h2>
 
         <p class="history-detail-meta">
@@ -38,7 +37,8 @@ const last = props.trainings[0]
         </p>
 
         <p class="history-detail-meta">
-            Partition : {{ last.sheet ? sheetsMap[last.sheet.id] : 'Sans feuille' }}
+            Partition :
+            {{ last.sheet ? sheetsMap[last.sheet.id] : 'Sans feuille' }}
         </p>
 
         <h3 class="history-detail-subtitle">Toutes les dates</h3>
@@ -48,6 +48,5 @@ const last = props.trainings[0]
                 {{ formatDate(t.date_training) }}
             </li>
         </ul>
-
     </div>
 </template>

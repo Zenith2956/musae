@@ -4,15 +4,15 @@ namespace App\SwaggerAnnotations;
 
 use OpenApi\Attributes as OA;
 
-#[OA\Tag(name: "Historique", description: "Historique des entraînements")]
+#[OA\Tag(name: 'Historique', description: 'Historique des entraînements')]
 class HistoriqueRoutes
 {
     #[OA\Get(
-        path: "/historique",
+        path: '/historique',
         summary: "Afficher l'historique",
-        tags: ["Historique"],
+        tags: ['Historique'],
         responses: [
-            new OA\Response(response: 200, description: "Historique récupéré")
+            new OA\Response(response: 200, description: 'Historique récupéré'),
         ]
     )]
     public function historique() {}

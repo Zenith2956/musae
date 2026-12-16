@@ -2,9 +2,9 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
-use App\Models\Message;
 use App\Models\Conversation;
+use App\Models\Message;
+use Tests\TestCase;
 
 class MessageModelTest extends TestCase
 {
