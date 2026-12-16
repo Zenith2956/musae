@@ -142,7 +142,10 @@ class CalendarController extends BaseController
 
     public function listSheets()
     {
-        $sheets = Sheet::select('id', 'name')->get();
+        // Règle de gestion n°1 : un utilisateur ne voit que ses propres partitions
+        $sheets = Sheet::where('user_id', Auth::id())
+            ->select('id', 'name')
+            ->get();
 
         return response()->json($sheets);
     }
