@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Training;
+use Illuminate\Support\Facades\Auth;
 use OpenApi\Attributes as OA;
 
 class DashboardController extends Controller
@@ -20,7 +21,7 @@ class DashboardController extends Controller
     public function index()
     {
 
-        $user = auth()->user();
+        $user = Auth::user();
 
         if (! $user) {
             abort(403);

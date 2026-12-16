@@ -21,6 +21,8 @@ export default defineConfigWithVueTs(
         },
         rules: {
             'vue/multi-word-component-names': 'off',
+            // Certains composants restent en JavaScript : on autorise les <script> sans lang
+            'vue/block-lang': ['error', { script: { lang: 'ts', allowNoLang: true } }],
             '@typescript-eslint/no-explicit-any': 'off',
             '@typescript-eslint/consistent-type-imports': [
                 'error',

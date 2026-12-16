@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 import { router } from '@inertiajs/vue3';
 export default {
     props: ['sheets'],

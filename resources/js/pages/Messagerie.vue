@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { usePage, router } from '@inertiajs/vue3';
 import axios from 'axios';
 import { ref, computed } from 'vue';
