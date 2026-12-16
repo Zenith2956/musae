@@ -1,12 +1,15 @@
 # Image de production Musae pour Render (Laravel 12 + Inertia/Vue)
 FROM dunglas/frankenphp:1-php8.4-bookworm
 
+# setcap -r : Render interdit l'élévation de privilèges, on retire donc la
+# capability cap_net_bind_service du binaire FrankenPHP (inutile sur le port 10000)
 RUN install-php-extensions pdo_pgsql pdo_sqlite intl zip bcmath opcache \
     && apt-get update \
-    && apt-get install -y --no-install-recommends curl ca-certificates git unzip \
+    && apt-get install -y --no-install-recommends curl ca-certificates git unzip libcap2-bin \
     && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && setcap -r /usr/local/bin/frankenphp
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
