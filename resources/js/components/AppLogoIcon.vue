@@ -14,8 +14,9 @@ defineProps<Props>();
 
 <template>
     <img
-    src="../../assets/logo-icon.svg"
-    :class="className"
-    class="logo-svg"
-    alt="Logo Musae" />
+        src="../../assets/logo-icon.svg"
+        :class="className"
+        class="logo-svg"
+        alt="Logo Musae"
+    />
 </template>

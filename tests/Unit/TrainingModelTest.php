@@ -2,10 +2,10 @@
 
 namespace Tests\Unit;
 
-use Tests\TestCase;
-use App\Models\Training;
 use App\Models\GenericInstrument;
 use App\Models\Sheet;
+use App\Models\Training;
+use Tests\TestCase;
 
 class TrainingModelTest extends TestCase
 {

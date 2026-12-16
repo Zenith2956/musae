@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class TrainingMedia extends Model
 {
@@ -14,6 +14,6 @@ class TrainingMedia extends Model
     ];
 
     public $timestamps = false;
-    protected $table = 'training_medias';
 
+    protected $table = 'training_medias';
 }

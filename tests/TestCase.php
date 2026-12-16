@@ -2,8 +2,8 @@
 
 namespace Tests;
 
-use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Laravel\Fortify\Features;
 
 /**
@@ -12,8 +12,6 @@ use Laravel\Fortify\Features;
  * @method void assertGuest()
  * @method void assertAuthenticated()
  */
-
-
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;

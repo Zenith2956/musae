@@ -3,26 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\GenericInstrument;
-use Illuminate\Http\Request;
 use App\Models\Sheet;
-use Inertia\Inertia;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
- 
-  
+use Inertia\Inertia;
+
 class SheetController extends Controller
 {
     public function index()
     {
         $sheets = Sheet::with('instrument')->get();
+
         return Inertia::render('Sheets/Index', [
-            'sheets' => $sheets
+            'sheets' => $sheets,
         ]);
     }
 
     public function detail(Sheet $sheet)
     {
         return Inertia::render('Sheets/Detail', [
-            'sheet' => $sheet
+            'sheet' => $sheet,
         ]);
     }
 
@@ -40,7 +40,6 @@ class SheetController extends Controller
         ]);
 
         $data['user_id'] = Auth::id();
-
         Sheet::create($data);
 
         return redirect('/library');
@@ -67,10 +66,7 @@ class SheetController extends Controller
     public function listInstruments()
     {
         $instruments = GenericInstrument::all(['id', 'name']);
+
         return response()->json($instruments);
     }
-    
-    
-    
-
 }

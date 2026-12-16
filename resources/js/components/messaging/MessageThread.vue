@@ -1,6 +1,6 @@
-<script setup>
-import { ref, watch, nextTick } from 'vue';
+<script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
+import { ref, watch, nextTick } from 'vue';
 
 const props = defineProps({ messages: Array });
 const currentUserId = usePage().props.auth.user.id;
@@ -14,7 +14,7 @@ watch(
             threadEl.value.scrollTop = threadEl.value.scrollHeight;
         }
     },
-    { immediate: true }
+    { immediate: true },
 );
 </script>
 
@@ -25,13 +25,23 @@ watch(
                 v-for="msg in messages"
                 :key="msg.id"
                 class="message-bubble"
-                :class="msg.user_id === currentUserId ? 'bubble-me' : 'bubble-other'"
+                :class="
+                    msg.user_id === currentUserId ? 'bubble-me' : 'bubble-other'
+                "
             >
                 <div class="message-author">{{ msg.user?.name }}</div>
                 <div class="message-content">{{ msg.content }}</div>
             </div>
         </template>
-        <div v-else style="margin: auto; color: #9ca3af; font-size: 0.9rem; text-align: center;">
+        <div
+            v-else
+            style="
+                margin: auto;
+                color: #9ca3af;
+                font-size: 0.9rem;
+                text-align: center;
+            "
+        >
             Aucun message. Commencez la conversation !
         </div>
     </div>

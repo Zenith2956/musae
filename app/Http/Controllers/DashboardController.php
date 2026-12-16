@@ -2,30 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Training;
-use Illuminate\Support\Carbon;
-
 use OpenApi\Attributes as OA;
 
 class DashboardController extends Controller
 {
     #[OA\Get(
-        path: "/test",
-        summary: "Route de test Swagger",
-        tags: ["Test"]
+        path: '/test',
+        summary: 'Route de test Swagger',
+        tags: ['Test']
     )]
     public function test()
     {
-        return response()->json(["message" => "OK"]);
+        return response()->json(['message' => 'OK']);
     }
 
     public function index()
     {
-        
+
         $user = auth()->user();
 
-        if (!$user) {
+        if (! $user) {
             abort(403);
         }
 
@@ -36,7 +33,7 @@ class DashboardController extends Controller
             ->first();
 
         return inertia('Dashboard', [
-            'nextTraining' => $nextTraining
+            'nextTraining' => $nextTraining,
         ]);
     }
 }

@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\GenericInstrument;
 use App\Models\Sheet;
 use App\Models\User;
-use App\Models\GenericInstrument;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SheetFactory extends Factory

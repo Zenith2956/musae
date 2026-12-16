@@ -98,12 +98,11 @@ defineProps<{
                 </Button>
             </div>
 
-            <div
-                class="text-center text-sm"
-                v-if="canRegister"
-            >
+            <div class="text-center text-sm" v-if="canRegister">
                 Pas encore de compte ?
-                <TextLink class="btn-log" :href="register()" :tabindex="5">S'inscrire</TextLink>
+                <TextLink class="btn-log" :href="register()" :tabindex="5"
+                    >S'inscrire</TextLink
+                >
             </div>
         </Form>
     </AuthBase>

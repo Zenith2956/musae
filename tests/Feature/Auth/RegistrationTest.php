@@ -7,7 +7,6 @@ beforeEach(function () {
     $this->skipUnlessFortifyFeature(Features::registration());
 });
 
-
 test('new users can register', function () {
     Role::factory()->create(['id' => 1, 'name' => 'élève']);
 
@@ -56,8 +55,8 @@ test('registration prevents XSS injection', function () {
 
     $payload = [
         'name' => "<script>alert('XSS')</script>",
-        'nickname' => "<img src=x onerror=alert(1)>",
-        'email' => "xss@example.com",
+        'nickname' => '<img src=x onerror=alert(1)>',
+        'email' => 'xss@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
         'role_id' => 1,
@@ -86,8 +85,6 @@ test('registration works with CSRF token', function () {
     $response->assertStatus(302);
 });
 
-
-
 test('registration requires all mandatory fields', function () {
     Role::factory()->create(['id' => 1, 'name' => 'élève']);
 
@@ -101,7 +98,6 @@ test('registration requires all mandatory fields', function () {
         'role_id',
     ]);
 });
-
 
 test('guest cannot access dashboard', function () {
     $response = $this->get(route('dashboard'));

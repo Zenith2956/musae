@@ -18,14 +18,14 @@ class MessagerieController extends Controller
         return [
             'conversations' => Auth::user()
                 ->conversations()
-                ->with(['users', 'messages' => fn($q) => $q->latest()->limit(1)])
+                ->with(['users', 'messages' => fn ($q) => $q->latest()->limit(1)])
                 ->latest()
                 ->get()
-                ->map(fn($conv) => [
-                    'id'           => $conv->id,
+                ->map(fn ($conv) => [
+                    'id' => $conv->id,
                     'participants' => $conv->users->where('id', '!=', Auth::id())->values(),
                     'last_message' => $conv->messages->first(),
-                    'updated_at'   => $conv->updated_at,
+                    'updated_at' => $conv->updated_at,
                 ]),
 
             'users' => User::where('id', '!=', Auth::id())
@@ -53,7 +53,7 @@ class MessagerieController extends Controller
 
         return inertia('Messagerie', array_merge($this->sharedData(), [
             'selectedConversation' => $conversation->id,
-            'messages'             => $conversation->messages()
+            'messages' => $conversation->messages()
                 ->with('user')
                 ->oldest()
                 ->get(),
@@ -66,7 +66,7 @@ class MessagerieController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'user_ids'   => 'required|array|min:1',
+            'user_ids' => 'required|array|min:1',
             'user_ids.*' => 'exists:users,id',  // ← retirer different: temporairement pour tester
         ]);
 
@@ -84,7 +84,6 @@ class MessagerieController extends Controller
             ->first(function ($conv) use ($participantIds) {
                 return $conv->users->pluck('id')->sort()->values()->toArray() === $participantIds->toArray();
             });
-
 
         if ($existing) {
             return redirect()->route('messagerie.show', $existing);
@@ -140,7 +139,7 @@ class MessagerieController extends Controller
     }
 
     /**
-     * Messages d'une conversation (JSON pour polling).
+     * Messages d'une conversation.
      */
     public function messages(Conversation $conversation)
     {

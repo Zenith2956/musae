@@ -2,16 +2,16 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
-use App\Models\User;
 use App\Models\GenericInstrument;
 use App\Models\Sheet;
+use App\Models\User;
+use Tests\TestCase;
 
 class CalendarApiTest extends TestCase
 {
     public function test_get_events()
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = User::factory()->create();
         $this->actingAs($user);
 
@@ -21,11 +21,10 @@ class CalendarApiTest extends TestCase
 
     public function test_create_event()
     {
-        /** @var \App\Models\User $user */
+        /** @var User $user */
         $user = User::factory()->create();
         $this->actingAs($user);
 
-        // CRÉER les vraies dépendances
         $instrument = GenericInstrument::factory()->create();
         $sheet = Sheet::factory()->create();
 
@@ -38,7 +37,6 @@ class CalendarApiTest extends TestCase
             'sheet_id' => $sheet->id,
             'link' => 'https://example.com/video.mp4',
         ]);
-
 
         $response->assertStatus(201);
     }
